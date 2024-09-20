@@ -42,6 +42,8 @@
   20. 研究await调试方法,增加调试模式，增加simpleDebug模式，调试也可以使用vs条件断点进行多线程调试
   21. Connector服务器拥有Session，Server服务器通过RemoteSession映射到Connector，但是不能持有RemoteSession，因为Session会不断变化。可以重写SessionFactory定制一些session的行为
   22. 实现一个idgenerator
+
   23.实现不停服更新
+
   24.实现session在connector之间迁移
 
