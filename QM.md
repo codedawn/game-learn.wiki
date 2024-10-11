@@ -43,8 +43,9 @@
   21. Connector服务器拥有Session，Server服务器通过RemoteSession映射到Connector，但是不能持有RemoteSession，因为Session会不断变化。可以重写SessionFactory定制一些session的行为
   22. 实现一个idgenerator
 
-  23.实现不停服更新
+  23.实现不停服更新，启动不同版本的服务器，Connector根据版本进行切换实现无感更新。
 
   24.实现session在connector之间迁移
   25.server服务器支持直连，一般是战斗服务器有这个需求，demo 同步方式，根据每个人的同步数据，按照时间线一帧一帧执行进行还原，可能需要ecs，比较好进行数据的管理
+  26.加入ecs，从et剥离
 
