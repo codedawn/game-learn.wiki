@@ -24,3 +24,6 @@ redis实现排名，是隔一段时间定时生成新排行榜，进行了分页
 
 8.DotNetty性能测试截图
 ![image](https://github.com/user-attachments/assets/014b4950-325b-4ef4-b389-d8f337042bbf)
+9.QMDotNetty性能测试截图
+![image](https://github.com/user-attachments/assets/b55969dd-9b2d-4e6f-aea5-6ea7f4b0cdd3)
+
