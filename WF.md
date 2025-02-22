@@ -21,3 +21,6 @@ redis实现排名，是隔一段时间定时生成新排行榜，进行了分页
 
 7.Boss技能
 百分比减伤技能，对boss完成试炼增加连击数，没完成boss就加一个某个属性抗性buff，小怪的伤害会共享到Boss
+
+8.DotNetty性能测试截图
+![image](https://github.com/user-attachments/assets/014b4950-325b-4ef4-b389-d8f337042bbf)
