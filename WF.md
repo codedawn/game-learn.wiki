@@ -35,9 +35,17 @@ redis实现排名，是隔一段时间定时生成新排行榜，进行了分页
 根据消息Id时效性比较短的特性，改造雪花算法，可以缩短时间戳，扩充WorkerId，实现消息Id携带UUId等唯一性信息。
 11.并发集合
 c# ConcurrentQueue
+https://cloud.tencent.com/developer/article/1614504
 采用数组加链表分段设计，一个链表节点是一个数组。使用while循环不断尝试插入，也就是乐观锁。取数据时自旋加CAS不断尝试取数据，如果尝试到所有段都没有数据就return false
-获取count，先获取head和tail在遍历中间frozen的，然后所有段加起来就是count
+获取count，先获取head和tail在遍历中间frozen的，然后所有段加起来就是count。跨段时会加锁，其它都是无锁
 
 c# ConcurrentDictionary
+https://www.cnblogs.com/brookshi/p/5583892.html
 获取值时，可以同时删除，删除的节点不会马上断开下一个节点的，避免获取值时链表中段
+tryAdd时，while重复去尝试在table引用不变的情况下获取分段锁，因为在获取锁的过程中，可能会resize，resize过程中需要先获取第一个锁，这时候还可以插入旧的表，然后获取其他所有锁，进行重新hash。
+
+java的ConcurrentHashmap是每个桶都会锁，但是会有锁升级，最开始是偏向锁，然后轻量级锁，重量级锁
+Concurrentqueue但是cas无锁
+
+
 
