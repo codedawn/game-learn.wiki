@@ -47,5 +47,9 @@ tryAdd时，while重复去尝试在table引用不变的情况下获取分段锁�
 java的ConcurrentHashmap是每个桶都会锁，但是会有锁升级，最开始是偏向锁，然后轻量级锁，重量级锁
 Concurrentqueue但是cas无锁
 
+12.上线项目的积累
+分表分库，请求限流、接口幂等性实现，user_lock确保数据一致性，mq削峰填谷。
+通过apicount实现幂等性。
+
 
 
