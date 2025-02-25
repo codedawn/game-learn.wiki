@@ -11,17 +11,20 @@ Boss 线程池：负责接收 TCP 连接请求（accept 事件），将连接分
 Worker 线程池：处理连接的读写（read/write 事件），并通过 EventLoop 实现任务串行化执行，避免多线程锁竞争
 。
 这种设计可轻松支持单机百万级并发连接，例如在大数据场景中高效处理跨节点通信。
+
 3. 内存管理优化
 零拷贝技术：通过 ByteBuf 的堆外内存分配和内存池复用，减少数据在 JVM 堆与内核空间之间的复制次数，降低内存占用与 GC 压力
 。在 IoT 终端通信中，这一技术显著降低了高并发下的内存消耗
 。
 引用计数机制：自动回收不再使用的 ByteBuf 对象，避免内存泄漏
 。
+
 4. 协议处理能力
 灵活的编解码器：内置 HTTP、WebSocket 等协议支持，并允许自定义协议栈（如私有 TCP 协议），通过 ChannelPipeline 实现数据的高效解析。例如，游戏服务器可通过 Netty 快速实现地图服务器间的私有协议通信
 。
 粘包/拆包处理：提供 LengthFieldBasedFrameDecoder 等解码器，自动解决 TCP 数据流的分帧问题
 。
+
 5. 性能调优工具
 线程池参数配置：可调整 EventLoopGroup 的线程数，根据 CPU 核心数优化资源分配
 。
@@ -29,3 +32,6 @@ TCP 参数优化：支持设置 SO_BACKLOG（连接队列大小）、SO_KEEPALIV
 。
 监控与诊断：结合内存泄漏检测工具（如 ResourceLeakDetector），快速定位性能瓶颈
 。
+
+6.Tcp
+https://juejin.cn/post/6981357492466892836
