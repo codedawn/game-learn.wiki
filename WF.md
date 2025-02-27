@@ -33,6 +33,7 @@ redis实现排名，是隔一段时间定时生成新排行榜，进行了分页
 
 10.改造雪花算法
 根据消息Id时效性比较短的特性，改造雪花算法，可以缩短时间戳，扩充WorkerId，实现消息Id携带UUId等唯一性信息。
+
 11.并发集合
 c# ConcurrentQueue
 https://cloud.tencent.com/developer/article/1614504
@@ -45,6 +46,7 @@ https://www.cnblogs.com/brookshi/p/5583892.html
 tryAdd时，while重复去尝试在table引用不变的情况下获取分段锁，因为在获取锁的过程中，可能会resize，resize过程中需要先获取第一个锁，这时候还可以插入旧的表，然后获取其他所有锁，进行重新hash。
 
 java的ConcurrentHashmap是每个桶都会锁，但是会有锁升级，最开始是偏向锁，然后轻量级锁，重量级锁
+
 Concurrentqueue但是cas无锁
 
 12.上线项目的积累
